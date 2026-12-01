@@ -28,20 +28,13 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 1rem; }
 
         .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
 
         header {
             background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
-            color: white;
-            padding: 2rem 0;
-            position: relative;
-            overflow: hidden;
+            color: white; padding: 2rem 0; position: relative; overflow: hidden;
         }
 
         .hero-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -92,8 +85,7 @@
         section { padding: 4rem 0; scroll-margin-top: 80px; }
         .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
         .section-title h2 {
-            display: inline-block; font-size: 2rem; color: var(--primary-color);
-            padding-bottom: 0.5rem;
+            display: inline-block; font-size: 2rem; color: var(--primary-color); padding-bottom: 0.5rem;
         }
         .section-title h2::after {
             content: ''; position: absolute; width: 70px; height: 3px;
@@ -112,9 +104,7 @@
         }
 
         .competencies-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;
         }
         .competency-card {
             background-color: white; border-radius: 10px; padding: 1.5rem;
@@ -155,9 +145,7 @@
         .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
 
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;
         }
         .project-card {
             background-color: white; border-radius: 10px; overflow: hidden;
@@ -266,9 +254,9 @@
         /* ===================================================================
            ATS-FRIENDLY PRINT STYLES
            + Foto kiri atas
-           + Tree di Experience
+           + Zigzag tree di Experience (kiri-kanan)
            + Card effect di Core Competencies
-           + Project Portfolio & Certifications: PERSIS seperti tampilan HTML
+           + Project Portfolio & Certifications: persis HTML
            =================================================================== */
         @media print {
             @page { size: A4; margin: 10mm 12mm; }
@@ -308,10 +296,9 @@
 
             .container { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
 
-            /* Hidden global (icon tetap aktif untuk cert nanti di-override) */
             nav, .mobile-menu-btn, .print-btn, .social-links,
             .competency-card i, .contact-item i,
-            .timeline-dot, .timeline-content::after, .timeline::before,
+            .timeline-content::after, .timeline::before,
             .section-title h2::after, .footer-section h3::after,
             .copyright, .gcp-badge {
                 display: none !important;
@@ -384,12 +371,9 @@
             }
 
             /* =========================================================
-               💠 CORE COMPETENCIES — CARD EFFECT
+               CORE COMPETENCIES — CARD EFFECT
                ========================================================= */
-            #summary .competencies-grid {
-                display: block !important;
-                margin: 0 !important; padding: 0 !important;
-            }
+            #summary .competencies-grid { display: block !important; margin: 0 !important; padding: 0 !important; }
 
             #summary .competency-card {
                 display: block !important;
@@ -402,24 +386,19 @@
                 box-shadow: none !important;
                 page-break-inside: avoid; break-inside: avoid;
             }
-
             #summary .competency-card h3 {
                 display: inline !important;
-                font-size: 10pt !important;
-                font-weight: bold !important;
-                color: #1a2530 !important;
-                margin: 0 !important;
+                font-size: 10pt !important; font-weight: bold !important;
+                color: #1a2530 !important; margin: 0 !important;
             }
             #summary .competency-card h3::after { content: ": "; color: #000; }
             #summary .competency-card p {
                 display: inline !important;
-                font-size: 9.5pt !important;
-                color: #222 !important;
-                margin: 0 !important;
+                font-size: 9.5pt !important; color: #222 !important; margin: 0 !important;
             }
 
             /* =========================================================
-               🌳 PROFESSIONAL EXPERIENCE — TREE STRUCTURE
+               PROFESSIONAL EXPERIENCE — ZIGZAG TREE (KIRI-KANAN)
                ========================================================= */
             #experience .timeline {
                 display: block !important;
@@ -428,87 +407,124 @@
                 margin: 0 !important;
                 max-width: 100% !important;
             }
-            #experience .timeline::before { display: none !important; }
 
+            /* Garis vertikal tengah */
+            #experience .timeline::before {
+                display: block !important;
+                content: '' !important;
+                position: absolute !important;
+                left: 50% !important;
+                top: 8pt !important;
+                bottom: 20pt !important;
+                width: 1.5pt !important;
+                background: #000 !important;
+                transform: translateX(-50%) !important;
+                z-index: 0 !important;
+            }
+
+            /* Item base */
             #experience .timeline-item {
                 display: block !important;
                 position: relative !important;
                 width: 100% !important;
                 left: 0 !important;
-                padding: 0 0 14pt 24pt !important;
                 margin: 0 !important;
-                page-break-inside: avoid; break-inside: avoid;
+                padding: 0 0 14pt 0 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
                 box-sizing: border-box !important;
             }
             #experience .timeline-item:last-child { padding-bottom: 0 !important; }
 
+            /* Item ganjil — konten di KIRI */
+            #experience .timeline-item:nth-child(odd) {
+                padding-right: calc(50% + 10pt) !important;
+                padding-left: 0 !important;
+                text-align: right !important;
+            }
+
+            /* Item genap — konten di KANAN */
+            #experience .timeline-item:nth-child(even) {
+                padding-left: calc(50% + 10pt) !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+
+            /* Dot di tengah */
             #experience .timeline-dot {
                 display: block !important;
                 position: absolute !important;
-                left: 3.25pt !important;
-                top: 3pt !important;
+                left: 50% !important;
+                top: 4pt !important;
                 width: 7.5pt !important;
                 height: 7.5pt !important;
                 background: #fff !important;
                 border: 1.5pt solid #000 !important;
                 border-radius: 50% !important;
+                transform: translateX(-50%) !important;
                 box-sizing: border-box !important;
                 z-index: 3 !important;
                 margin: 0 !important;
-                transform: none !important;
             }
 
-            #experience .timeline-item::before {
+            /* Garis cabang — item ganjil (dot → kiri) */
+            #experience .timeline-item:nth-child(odd) .timeline-dot::before {
                 content: '' !important;
                 display: block !important;
                 position: absolute !important;
-                left: 11pt !important;
-                top: 6pt !important;
-                width: 11pt !important;
+                right: 100% !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                width: 6.25pt !important;
                 height: 1.5pt !important;
                 background: #000 !important;
                 z-index: 1 !important;
             }
 
-            #experience .timeline-item:not(:last-child)::after {
+            /* Garis cabang — item genap (dot → kanan) */
+            #experience .timeline-item:nth-child(even) .timeline-dot::after {
                 content: '' !important;
                 display: block !important;
                 position: absolute !important;
-                left: 6.25pt !important;
-                top: 10.5pt !important;
-                bottom: -3pt !important;
-                width: 1.5pt !important;
+                left: 100% !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                width: 6.25pt !important;
+                height: 1.5pt !important;
                 background: #000 !important;
                 z-index: 1 !important;
             }
 
+            /* Content wrapper */
             #experience .timeline-content {
+                display: inline-block !important;
+                max-width: 100% !important;
+                text-align: left !important;
                 background: transparent !important;
                 border-radius: 0 !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 position: static !important;
                 box-shadow: none !important;
+                vertical-align: top !important;
             }
 
+            /* Typography */
             #experience .timeline-content h3 { font-size: 10.5pt !important; font-weight: bold !important; margin: 0 0 1pt 0 !important; }
             #experience .timeline-company { font-weight: bold !important; font-size: 9.5pt !important; margin: 0 !important; font-style: normal !important; }
             #experience .timeline-date { font-style: italic !important; font-size: 9pt !important; color: #000 !important; margin: 0 0 3pt 0 !important; }
-            #experience .timeline-content ul { margin: 0 !important; padding-left: 14pt !important; list-style-type: disc !important; }
+            #experience .timeline-content ul { margin: 0 !important; padding-left: 14pt !important; list-style-type: disc !important; text-align: left !important; }
             #experience .timeline-content li { font-size: 9.5pt !important; margin-bottom: 1.5pt !important; line-height: 1.35; }
 
             /* =========================================================
-               🎨 PROJECT PORTFOLIO — SAMA PERSIS SEPERTI HTML
-               Grid 2 kolom + header navy + tag pill biru
+               PROJECT PORTFOLIO — PERSIS HTML (grid 2 kolom)
                ========================================================= */
             #projects .projects-grid {
                 display: grid !important;
                 grid-template-columns: 1fr 1fr !important;
                 gap: 8pt !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                margin: 0 !important; padding: 0 !important;
             }
-
             #projects .project-card {
                 display: flex !important;
                 flex-direction: column !important;
@@ -517,14 +533,9 @@
                 border-radius: 5pt !important;
                 overflow: hidden !important;
                 box-shadow: 0 1pt 2pt rgba(0,0,0,0.08) !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                page-break-inside: avoid;
-                break-inside: avoid;
-                animation: none !important;
-                transform: none !important;
+                margin: 0 !important; padding: 0 !important;
+                page-break-inside: avoid; break-inside: avoid;
             }
-
             #projects .project-header {
                 display: block !important;
                 background: #2c3e50 !important;
@@ -532,35 +543,27 @@
                 padding: 6pt 8pt !important;
                 margin: 0 !important;
             }
-
             #projects .project-header h3 {
                 display: block !important;
                 color: #fff !important;
-                font-size: 9.5pt !important;
-                font-weight: bold !important;
-                margin: 0 0 2pt 0 !important;
-                line-height: 1.25 !important;
+                font-size: 9.5pt !important; font-weight: bold !important;
+                margin: 0 0 2pt 0 !important; line-height: 1.25 !important;
                 text-align: left !important;
             }
-
             #projects .project-year {
                 display: block !important;
                 color: #3498db !important;
-                font-size: 8.5pt !important;
-                font-weight: 500 !important;
-                font-style: normal !important;
-                margin: 0 !important;
+                font-size: 8.5pt !important; font-weight: 500 !important;
+                font-style: normal !important; margin: 0 !important;
             }
             #projects .project-year::before,
             #projects .project-year::after { content: none !important; }
-
             #projects .project-body {
                 display: block !important;
                 padding: 6pt 8pt !important;
                 margin: 0 !important;
                 background: #fff !important;
             }
-
             #projects .project-body p {
                 font-size: 8.5pt !important;
                 margin: 0 0 5pt 0 !important;
@@ -568,16 +571,13 @@
                 color: #333 !important;
                 line-height: 1.4 !important;
             }
-
             #projects .project-tools {
                 display: flex !important;
                 flex-wrap: wrap !important;
                 gap: 3pt !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                margin: 0 !important; padding: 0 !important;
             }
             #projects .project-tools::before { content: none !important; }
-
             #projects .tool-tag {
                 display: inline-block !important;
                 background: #e8f4fc !important;
@@ -593,18 +593,34 @@
             #projects .tool-tag::after { content: none !important; }
 
             /* =========================================================
-               🎨 CERTIFICATIONS — SAMA PERSIS SEPERTI HTML
-               Grid 3 kolom + ikon biru + card putih
+               EDUCATION — plain
+               ========================================================= */
+            #education .timeline { max-width: 100% !important; margin: 0 !important; }
+            #education .timeline::before { display: none !important; }
+            #education .timeline-item {
+                width: 100% !important; left: 0 !important;
+                padding: 0 0 6pt 0 !important; margin: 0 !important;
+                page-break-inside: avoid; break-inside: avoid;
+                text-align: left !important;
+            }
+            #education .timeline-content { background: transparent !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; display: block !important; }
+            #education .timeline-content h3 { font-size: 10.5pt !important; font-weight: bold !important; margin: 0 0 1pt 0 !important; }
+            #education .timeline-company { font-weight: bold !important; font-size: 9.5pt !important; margin: 0 !important; }
+            #education .timeline-date { font-style: italic !important; font-size: 9pt !important; margin: 0 !important; }
+            #education .timeline-dot { display: none !important; }
+            #education .timeline-item:has(.timeline-content:empty),
+            #education .timeline-content:empty { display: none !important; }
+
+            /* =========================================================
+               CERTIFICATIONS — PERSIS HTML (grid 3 kolom + ikon)
                ========================================================= */
             #certifications .certifications {
                 display: grid !important;
                 grid-template-columns: repeat(3, 1fr) !important;
                 gap: 8pt !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                margin: 0 !important; padding: 0 !important;
                 justify-content: normal !important;
             }
-
             #certifications .cert-card {
                 display: flex !important;
                 flex-direction: column !important;
@@ -618,14 +634,9 @@
                 width: auto !important;
                 text-align: center !important;
                 box-shadow: 0 1pt 2pt rgba(0,0,0,0.08) !important;
-                page-break-inside: avoid;
-                break-inside: avoid;
-                animation: none !important;
-                transform: none !important;
+                page-break-inside: avoid; break-inside: avoid;
                 overflow: hidden !important;
             }
-
-            /* Re-enable icon untuk cert */
             #certifications .cert-card i,
             #certifications .cert-card i.fas,
             #certifications .cert-card i.fab,
@@ -640,27 +651,20 @@
             }
             #certifications .cert-card i.fab,
             #certifications .cert-card i.far { font-weight: 400 !important; }
-
             #certifications .cert-card h3 {
                 display: block !important;
-                font-size: 9pt !important;
-                font-weight: bold !important;
+                font-size: 9pt !important; font-weight: bold !important;
                 color: #2c3e50 !important;
-                margin: 0 0 3pt 0 !important;
-                line-height: 1.25 !important;
+                margin: 0 0 3pt 0 !important; line-height: 1.25 !important;
                 text-align: center !important;
             }
             #certifications .cert-card h3::after { content: none !important; }
-
             #certifications .cert-card p {
                 display: block !important;
-                font-size: 8pt !important;
-                color: #555 !important;
-                margin: 0 !important;
-                line-height: 1.3 !important;
+                font-size: 8pt !important; color: #555 !important;
+                margin: 0 !important; line-height: 1.3 !important;
                 text-align: center !important;
             }
-
             #certifications .cert-card p + p {
                 font-style: italic !important;
                 color: #888 !important;
@@ -668,22 +672,6 @@
                 margin-top: 2pt !important;
             }
             #certifications .cert-card p + p::before { content: none !important; }
-
-            /* =========================================================
-               EDUCATION — style plain
-               ========================================================= */
-            #education .timeline { max-width: 100% !important; margin: 0 !important; }
-            #education .timeline-item {
-                width: 100% !important; left: 0 !important;
-                padding: 0 0 6pt 0 !important; margin: 0 !important;
-                page-break-inside: avoid; break-inside: avoid;
-            }
-            #education .timeline-content { background: transparent !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
-            #education .timeline-content h3 { font-size: 10.5pt !important; font-weight: bold !important; margin: 0 0 1pt 0 !important; }
-            #education .timeline-company { font-weight: bold !important; font-size: 9.5pt !important; margin: 0 !important; }
-            #education .timeline-date { font-style: italic !important; font-size: 9pt !important; margin: 0 !important; }
-            #education .timeline-item:has(.timeline-content:empty),
-            #education .timeline-content:empty { display: none !important; }
 
             /* ---------- FOOTER ---------- */
             footer {
@@ -703,7 +691,6 @@
             .footer-section a { color: #000 !important; text-decoration: none !important; }
             .footer-section a::after { content: " (" attr(href) ")"; font-size: 8.5pt; font-weight: normal; font-style: italic; color: #333; }
 
-            /* ---------- PAGE-BREAK ---------- */
             h1, h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
             p, li { orphans: 3; widows: 3; }
 
